@@ -1,0 +1,62 @@
+{
+  "selection": {
+    "config": "balanced_pca_0.9",
+    "mode": "balanced",
+    "pca_variance": 0.9,
+    "k": 3
+  },
+  "scores": {
+    "accuracy": 0.995964279580972,
+    "precision_macro": 0.9973829646937772,
+    "recall_macro": 0.9972700570674953,
+    "f1_macro": 0.9973159206011576
+  },
+  "labels": [
+    "Apple",
+    "Banana",
+    "Orange",
+    "Pear"
+  ],
+  "confusion_matrix": [
+    [
+      5503,
+      0,
+      3,
+      0
+    ],
+    [
+      0,
+      719,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      1180,
+      0
+    ],
+    [
+      44,
+      0,
+      0,
+      4197
+    ]
+  ],
+  "test_expected": 11646,
+  "test_processed": 11646,
+  "test_failures": 0,
+  "training_images": 35016,
+  "pca_components": 38,
+  "explained_variance": 0.9023807644844055,
+  "fit_s": 0.46836070000426844,
+  "test_preprocessing_s": 13.728335400002834,
+  "test_prediction_s": 0.6205975999982911,
+  "median_single_feature_prediction_ms": 4.288299998734146,
+  "single_timing_samples": 32,
+  "sklearn_version": "1.10.0",
+  "source_commit": [
+    "4a3e02797b3c954df5e694d521017fb6d0191152"
+  ],
+  "note": "Modelo ajustado con todo Training. Los tiempos de predicción excluyen procesamiento de imágenes."
+}

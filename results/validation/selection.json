@@ -1,0 +1,20 @@
+{
+  "config": "balanced_pca_0.9",
+  "mode": "balanced",
+  "pca_variance": 0.9,
+  "k": 3,
+  "dimensions": 44,
+  "selection_rule": "F1 macro, accuracy, fewer dimensions, smaller k",
+  "validation_scores_pipeline": {
+    "accuracy": 0.6625229552196638,
+    "precision_macro": 0.8000315153447127,
+    "recall_macro": 0.5459338727824812,
+    "f1_macro": 0.6060539743635165
+  },
+  "pipeline_fit_s": 0.31228090000513475,
+  "validation_batch_s": 0.3206034999966505,
+  "validation_batch_size": 7079,
+  "median_single_prediction_ms": 2.67724999866914,
+  "sklearn_version": "1.10.0",
+  "note": "Modelo ajustado solo con train. Test permanece reservado."
+}

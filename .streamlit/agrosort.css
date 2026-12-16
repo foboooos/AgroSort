@@ -1,0 +1,162 @@
+/* AgroSort · interfaz de laboratorio */
+:root {
+  --agro-ink: #20372c;
+  --agro-muted: #526358;
+  --agro-frame: #e8ece3;
+  --agro-paper: #fffefa;
+  --agro-line: #d9dfd4;
+  --agro-accent: #315d43;
+}
+[data-testid="stMain"] {
+  background: var(--agro-frame);
+  overflow-anchor: none;
+  scroll-behavior: auto;
+}
+[data-testid="stMain"] .block-container {
+  flex: 0 0 auto;
+  align-self: flex-start;
+  height: auto;
+  width: calc(100% - 16px);
+  max-width: 1500px;
+  min-height: calc(100vh - 16px);
+  margin: 8px;
+  padding: 20px clamp(24px, 4vw, 64px) 48px;
+  background: var(--agro-paper);
+  border: 1px solid var(--agro-line);
+  border-radius: 16px;
+}
+[data-testid="stHeader"] { background: transparent; height: 40px; min-height: 40px; }
+/* En modo compacto, la apertura ocupa su propia barra superior. */
+[data-testid="stAppViewContainer"]:has([data-testid="stExpandSidebarButton"]) [data-testid="stHeader"] {
+  background: var(--agro-frame);
+}
+[data-testid="stAppViewContainer"]:has([data-testid="stExpandSidebarButton"]) [data-testid="stMain"] .block-container {
+  margin-top: 48px;
+  min-height: calc(100vh - 56px);
+}
+[data-testid="stExpandSidebarButton"] {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 12px;
+  border: 1px solid #c9d5c5;
+  border-radius: 8px;
+  background: var(--agro-paper);
+  color: var(--agro-accent);
+}
+[data-testid="stExpandSidebarButton"]::after {
+  content: "Menú";
+  font-size: 14px;
+  font-weight: 500;
+}
+[data-testid="stExpandSidebarButton"]:hover { background: #f8faf5; }
+[data-testid="stSidebar"] { background: var(--agro-frame); }
+[data-testid="stSidebarContent"] { background: var(--agro-frame); }
+[data-testid="stSidebarContent"] { position: relative; }
+[data-testid="stSidebarHeader"] {
+  position: absolute;
+  top: 36px;
+  right: 8px;
+  width: 36px;
+  height: 36px;
+  min-height: 0;
+  margin: 0;
+  z-index: 2;
+}
+[data-testid="stSidebarHeader"] [data-testid="stSidebarCollapseButton"] {
+  position: absolute;
+  inset: 0;
+}
+[data-testid="stSidebarHeader"] [data-testid="stLogoSpacer"] { display: none; }
+[data-testid="stSidebarUserContent"] { padding-top: 36px !important; }
+.agro-brand { display: flex; align-items: center; gap: 12px; margin-left: 4px; color: var(--agro-ink); }
+.agro-mark { width: 48px; height: 48px; flex: 0 0 48px; object-fit: contain; margin: -8px; }
+.agro-brand-name { font-size: 26px; font-weight: 600; letter-spacing: -.04em; line-height: 1.1; }
+.agro-brand-caption { color: var(--agro-muted); font-size: 14px; margin: 8px 0 24px; }
+[data-testid="stSidebar"] [data-testid="stElementContainer"]:has([data-testid="stRadio"]) { width: 100% !important; }
+[data-testid="stSidebar"] [data-testid="stRadio"] { width: 100%; }
+[data-testid="stSidebar"] [role="radiogroup"] { gap: 4px; width: 100%; }
+[data-testid="stSidebar"] [role="radiogroup"] label {
+  position: relative;
+  width: 100%;
+  padding: 10px 12px 10px 20px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  transition: background-color 120ms ease;
+}
+[data-testid="stSidebar"] [role="radiogroup"] label > div > div:first-child { display: none; }
+[data-testid="stSidebar"] [role="radiogroup"] label:has(input:checked)::before {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 10px;
+  bottom: 10px;
+  width: 3px;
+  border-radius: 2px;
+  background: var(--agro-accent);
+}
+[data-testid="stSidebar"] [role="radiogroup"] label:hover { background: #dce4d8; }
+[data-testid="stSidebar"] [role="radiogroup"] label:has(input:checked) {
+  background: #f8faf5;
+  border-color: #c9d5c5;
+  color: #244932;
+}
+[data-testid="stSidebar"] [role="radiogroup"] label:focus-within {
+  outline: 2px solid var(--agro-accent);
+  outline-offset: 2px;
+}
+.agro-eyebrow { color: var(--agro-muted); font-size: 14px; font-weight: 500; margin-bottom: 12px; }
+.agro-page-title { margin: 0 0 20px; padding-bottom: 20px; border-bottom: 1px solid var(--agro-line); }
+.agro-page-title h1, .agro-intro h1 {
+  color: var(--agro-ink);
+  font-weight: 600;
+  letter-spacing: -.045em;
+  line-height: 1.08;
+  margin: 0;
+}
+.agro-page-title h1 { font-size: clamp(30px, 3vw, 44px); }
+.agro-intro h1 { font-size: clamp(36px, 4.4vw, 68px); }
+.agro-page-title p, .agro-intro p {
+  color: var(--agro-muted);
+  line-height: 1.55;
+  max-width: 68ch;
+  margin: 12px 0 0;
+}
+.agro-intro p { font-size: clamp(16px, 1.35vw, 20px); }
+.agro-section-label { color: var(--agro-muted); font-size: 14px; font-weight: 500; }
+.agro-specimens {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border: 1px solid var(--agro-line);
+  border-radius: 12px;
+  overflow: hidden;
+  background: white;
+}
+.agro-specimen { min-width: 0; padding: 16px; border-right: 1px solid var(--agro-line); }
+.agro-specimen:last-child { border-right: 0; }
+.agro-specimen img {
+  display: block;
+  width: 112px;
+  height: 112px;
+  object-fit: contain;
+  margin: 0 auto 12px;
+}
+.agro-specimen-name { color: var(--agro-ink); font-size: 20px; font-weight: 600; line-height: 1.3; }
+.agro-specimen-meta { color: var(--agro-muted); font-size: 13px; margin-top: 4px; overflow-wrap: anywhere; }
+[data-testid="stMain"] h2, [data-testid="stMain"] h3 { color: var(--agro-ink); font-weight: 600; letter-spacing: -.025em; }
+[data-testid="stMetric"] { border-bottom: 1px solid var(--agro-line); padding: 8px 0 12px; }
+[data-testid="stFileUploaderDropzone"] { border: 1px dashed #a8b8a7; background: #f3f5ef; border-radius: 12px; }
+[data-testid="stBaseButton-primary"] { background: var(--agro-accent); border-color: var(--agro-accent); }
+[data-testid="stBaseButton-primary"]:hover { background: #244832; border-color: #244832; }
+button:focus-visible, a:focus-visible { outline: 2px solid var(--agro-accent); outline-offset: 2px; }
+@media (max-width: 700px) {
+  [data-testid="stMain"] .block-container { width: calc(100% - 8px); margin: 4px; padding: 20px 16px 32px; border-radius: 12px; }
+  .agro-specimens { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .agro-specimen:nth-child(2) { border-right: 0; }
+  .agro-specimen:nth-child(-n+2) { border-bottom: 1px solid var(--agro-line); }
+  .agro-specimen { padding: 12px; }
+  .agro-specimen img { width: 96px; height: 96px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-testid="stSidebar"] [role="radiogroup"] label { transition: none; }
+}

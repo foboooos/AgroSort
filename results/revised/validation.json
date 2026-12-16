@@ -1,0 +1,156 @@
+{
+  "scores": {
+    "accuracy": 0.7133775957056081,
+    "precision_macro": 0.8258869684959684,
+    "recall_macro": 0.6348313606254632,
+    "f1_macro": 0.6947891392485622
+  },
+  "per_class": [
+    {
+      "label": "Apple",
+      "precision": 0.6550650820599887,
+      "recall": 0.8054975643702157,
+      "f1": 0.7225343320848939,
+      "support": 2874
+    },
+    {
+      "label": "Banana",
+      "precision": 1.0,
+      "recall": 0.5163265306122449,
+      "f1": 0.6810228802153432,
+      "support": 490
+    },
+    {
+      "label": "Orange",
+      "precision": 0.9168765743073047,
+      "recall": 0.5126760563380282,
+      "f1": 0.6576332429990966,
+      "support": 710
+    },
+    {
+      "label": "Pear",
+      "precision": 0.7316062176165803,
+      "recall": 0.7048252911813644,
+      "f1": 0.7179661016949153,
+      "support": 3005
+    }
+  ],
+  "confusion_matrix": [
+    [
+      2315,
+      0,
+      0,
+      559
+    ],
+    [
+      19,
+      253,
+      0,
+      218
+    ],
+    [
+      346,
+      0,
+      364,
+      0
+    ],
+    [
+      854,
+      0,
+      33,
+      2118
+    ]
+  ],
+  "note": "Validación sobre subclases reservadas; incluye reglas visuales de respaldo para naranja, manzana roja, pera verde y silueta de pera. Sin evaluación de fotos domésticas.",
+  "config": {
+    "color_weight": 0.7,
+    "pca_variance": 0.95,
+    "k": 9,
+    "prior_power": 1.0
+  },
+  "validation_components": 55,
+  "custom_training_examples_by_class": {
+    "Apple": 0,
+    "Banana": 0,
+    "Orange": 0,
+    "Pear": 0
+  },
+  "custom_training_examples_total": 0,
+  "fruitseg30": {
+    "source": "FruitSeg30_Segmentation, Mendeley Data v3, CC BY 4.0",
+    "examples_by_class": {
+      "Apple": 122,
+      "Banana": 82,
+      "Orange": 83,
+      "Pear": 41
+    },
+    "total_examples": 328,
+    "train_examples": 263,
+    "validation_examples": 65,
+    "white_background_compositing": true,
+    "validation_scores": {
+      "accuracy": 0.8461538461538461,
+      "precision_macro": 0.8311337355455003,
+      "recall_macro": 0.8829656862745099,
+      "f1_macro": 0.8411637382225617
+    },
+    "validation_per_class": [
+      {
+        "label": "Apple",
+        "precision": 0.9444444444444444,
+        "recall": 0.7083333333333334,
+        "f1": 0.8095238095238095,
+        "support": 24
+      },
+      {
+        "label": "Banana",
+        "precision": 0.9411764705882353,
+        "recall": 1.0,
+        "f1": 0.9696969696969697,
+        "support": 16
+      },
+      {
+        "label": "Orange",
+        "precision": 0.8235294117647058,
+        "recall": 0.8235294117647058,
+        "f1": 0.8235294117647058,
+        "support": 17
+      },
+      {
+        "label": "Pear",
+        "precision": 0.6153846153846154,
+        "recall": 1.0,
+        "f1": 0.7619047619047619,
+        "support": 8
+      }
+    ],
+    "validation_confusion_matrix": [
+      [
+        17,
+        0,
+        3,
+        4
+      ],
+      [
+        0,
+        16,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        14,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        8
+      ]
+    ],
+    "validation_note": "Estratificada, semilla 42, separada del ajuste FruitSeg30 y medida con la misma regla visual de despliegue."
+  },
+  "deployment_components": 48
+}
